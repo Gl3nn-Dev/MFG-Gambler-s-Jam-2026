@@ -10,6 +10,7 @@ public class FrogMovement : Movement
     private float jumpPowerTimer = 0;
     private int facing = 1;
 
+
     public override void Update()
     {
         base.Update();
@@ -20,7 +21,7 @@ public class FrogMovement : Movement
     {
         horizontal = Input.GetAxisRaw("Horizontal");
 
-        if(MoveValid()) Move();
+        if(MoveValid()) SmallJump();
 
         if (isGrounded)
         {
@@ -31,11 +32,8 @@ public class FrogMovement : Movement
             rb.constraints = RigidbodyConstraints2D.None;
         }
 
-        if (Input.GetKey(KeyCode.B))
-        {
-            rb.AddForce(Vector2.right * 30, ForceMode2D.Impulse);
-            rb.AddForce(Vector2.up * 30, ForceMode2D.Impulse);
-        }
+
+        if (!isGrounded && MouseAim.aim.isPulling) AirControl();
         
 
         if(horizontal > 0) facing = 1;
@@ -44,10 +42,15 @@ public class FrogMovement : Movement
 
     }
 
-    void Move()
+    void SmallJump()
     {
         rb.AddForce(Vector2.right * horizontal * horizontalForce, ForceMode2D.Impulse);
         rb.AddForce(Vector2.up * verticalForce, ForceMode2D.Impulse);
+    }
+
+    void AirControl()
+    {
+        rb.AddForce(Vector2.right * horizontal * airForce, ForceMode2D.Impulse);
     }
 
     bool MoveValid()
