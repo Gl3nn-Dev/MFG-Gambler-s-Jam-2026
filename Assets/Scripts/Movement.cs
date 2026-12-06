@@ -17,9 +17,9 @@ public class Movement : MonoBehaviour
     [SerializeField] float groundRadius = 0.15f;
     [SerializeField] LayerMask groundLayer;
 
-    private Rigidbody2D rb;
-    private Collider2D coll;
-    private Animator anim;
+    protected Rigidbody2D rb;
+    protected Collider2D coll;
+    protected Animator anim;
 
 
     
