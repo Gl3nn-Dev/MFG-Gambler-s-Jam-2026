@@ -1,0 +1,66 @@
+using System.Collections;
+using UnityEditor;
+using UnityEngine;
+
+public class Movement : MonoBehaviour
+{
+    public float speed;
+    public float speedMulti;
+
+    public float jumpPower;
+
+    public bool stunned;
+    public bool isGrounded;
+
+
+    [SerializeField] Transform groundCheck;
+    [SerializeField] float groundRadius = 0.15f;
+    [SerializeField] LayerMask groundLayer;
+
+    private Rigidbody2D rb;
+    private Collider2D coll;
+    private Animator anim;
+
+
+    
+    void Start()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        coll = GetComponent<Collider2D>();
+        anim = GetComponent<Animator>();
+    }
+
+    
+    void Update()
+    {
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundRadius, groundLayer);
+    }
+
+    public void SetSpeed(float s)
+    {
+        speed = s;
+    }
+
+    public void SetJumpPower(float j)
+    {
+        jumpPower = j;
+    }
+
+    public void Stun(float sec)
+    {
+        StartCoroutine(StunCoroutine(sec));
+    }
+
+    IEnumerator StunCoroutine(float sec)
+    {
+        stunned = true;
+        yield return new WaitForSeconds(sec);
+        stunned = false;
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(groundCheck.position, groundRadius);
+    }
+}
