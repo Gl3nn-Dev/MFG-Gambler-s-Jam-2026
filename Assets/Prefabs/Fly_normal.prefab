@@ -307,7 +307,7 @@ GameObject:
   - component: {fileID: 4811389369663935216}
   m_Layer: 12
   m_Name: Fly_normal
-  m_TagString: Untagged
+  m_TagString: Grabbable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -415,6 +415,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlyMovement
   speed: 3
+  airForce: 0
   speedMulti: 0
   jumpPower: 0
   stunned: 0
@@ -428,6 +429,7 @@ MonoBehaviour:
   pauseMin: 1
   pauseMax: 4
   duration: 1
+  grabbed: 0
 --- !u!1 &6068593533242533284
 GameObject:
   m_ObjectHideFlags: 0
