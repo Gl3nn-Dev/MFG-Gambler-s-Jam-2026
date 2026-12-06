@@ -638,7 +638,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   speed: 2
   speedMulti: 0
-  jumpPower: 10
+  jumpPower: 20
   stunned: 0
   isGrounded: 0
   groundCheck: {fileID: 3723300120064223004}
@@ -646,7 +646,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 256
-  hopCooldown: 1
+  hopCooldown: 0.8
   hopStrenght: 8
 --- !u!61 &1269734514775154195
 BoxCollider2D:

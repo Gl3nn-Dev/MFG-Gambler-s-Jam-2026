@@ -19,9 +19,8 @@ public class FrogMovement : Movement
 
     void FixedUpdate()
     {
-        horizontal = Input.GetAxis("Horizontal");
-        if(isGrounded && rb.linearVelocity.y <= 0) rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-        if(!isGrounded) rb.linearVelocity = new Vector2(horizontal * speed, rb.linearVelocity.y);
+        horizontal = Input.GetAxisRaw("Horizontal");
+        if(isGrounded && hopTimer <= 0) rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
 
         if(MoveValid()) Move();
     }
