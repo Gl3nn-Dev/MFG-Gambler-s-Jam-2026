@@ -1,4 +1,5 @@
 using UnityEditor;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class FlyMovement : Movement
@@ -14,7 +15,9 @@ public class FlyMovement : Movement
     protected Vector2 point; 
     protected float t;
     private Vector2 startpos;
-    bool moving;
+    private bool moving;
+
+    
 
     void Start()
     {
@@ -31,7 +34,7 @@ public class FlyMovement : Movement
         if (moving)
         {
             t += Time.fixedDeltaTime / duration;
-            transform.position = Vector2.Lerp(startpos, point, t);
+            transform.position = Vector2.Lerp(startpos, point, Mathf.SmoothStep(0f, 1f, t));
 
             if(t >= 1)
             {
@@ -45,8 +48,19 @@ public class FlyMovement : Movement
             timer -= Time.fixedDeltaTime;
             if(timer <= 0)
             {
+                
                 startpos = transform.position;
-                point = (Vector2)center + Random.insideUnitCircle * radius;
+                int counter = 0;
+                while (Vector2.Distance(startpos, point) <= (radius/5) && counter < 8)
+                {
+                   point = (Vector2)center + Random.insideUnitCircle * radius;
+                   counter++;
+                }
+                
+                Vector2 dir = (point - (Vector2)transform.position).normalized;
+                int facing = dir.x >= 0 ? 1 : -1;
+                transform.localScale = new Vector3(facing, 1, 1);
+
                 t = 0;
                 moving = true;
             }
