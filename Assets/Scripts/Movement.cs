@@ -31,7 +31,7 @@ public class Movement : MonoBehaviour
     }
 
     
-    void Update()
+    public virtual void Update()
     {
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundRadius, groundLayer);
     }
