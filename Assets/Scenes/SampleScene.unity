@@ -1406,64 +1406,6 @@ TilemapCollider2D:
   m_MaximumTileChangeCount: 1000
   m_ExtrusionFactor: 0
   m_UseDelaunayMesh: 0
---- !u!1 &1344994312
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1344994314}
-  - component: {fileID: 1344994313}
-  m_Layer: 0
-  m_Name: Manager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1344994313
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1344994312}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1f9c3986a880c814384c9aa18f6317ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MouseAim
-  frog: {fileID: 649217052}
-  aimPoint: {fileID: 1734952732}
-  tongue: {fileID: 1027663704}
-  radius: 10
-  allLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  power: 0
-  tongueSpeed: 6
-  pullForce: 200
-  arriveDistance: 1.2
-  boostForce: 8
-  maxPullTime: 2
-  isPulling: 0
---- !u!4 &1344994314
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1344994312}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16.49846, y: 9.37418, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1457746091
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1512,18 +1454,12 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
-      propertyPath: airForce
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8903090142825131220, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
       propertyPath: m_Name
       value: Frog
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 1950459299758016663, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
-    - {fileID: 5280482067128371108, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
@@ -1650,6 +1586,75 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1047305629}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &2230126218524632573
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
+      propertyPath: frog
+      value: 
+      objectReference: {fileID: 649217052}
+    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
+      propertyPath: tongue
+      value: 
+      objectReference: {fileID: 1027663704}
+    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
+      propertyPath: aimPoint
+      value: 
+      objectReference: {fileID: 1734952732}
+    - target: {fileID: 7759726856598690608, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 16.49846
+      objectReference: {fileID: 0}
+    - target: {fileID: 7759726856598690608, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 9.37418
+      objectReference: {fileID: 0}
+    - target: {fileID: 7759726856598690608, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7759726856598690608, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7759726856598690608, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7759726856598690608, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7759726856598690608, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7759726856598690608, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7759726856598690608, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7759726856598690608, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8612284778822252773, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
+      propertyPath: m_Name
+      value: Manager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
 --- !u!1001 &7689759357083666269
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1716,7 +1721,7 @@ SceneRoots:
   - {fileID: 146931959}
   - {fileID: 1047305629}
   - {fileID: 1457746091}
-  - {fileID: 1344994314}
+  - {fileID: 2230126218524632573}
   - {fileID: 1734952732}
   - {fileID: 1027663705}
   - {fileID: 7689759357083666269}
