@@ -3,37 +3,56 @@ using UnityEngine;
 
 public class FrogMovement : Movement
 {
-    public float hopCooldown = 0.2f;
-    public float hopStrenght;
 
     private float horizontal;
-    private float hopTimer = 0;
+    [SerializeField] float horizontalForce = 5;
+    [SerializeField] float verticalForce = 5;
     private float jumpPowerTimer = 0;
+    private int facing = 1;
 
     public override void Update()
     {
         base.Update();
 
-        hopTimer -= Time.deltaTime;
     }
 
     void FixedUpdate()
     {
         horizontal = Input.GetAxisRaw("Horizontal");
-        if(isGrounded && hopTimer <= 0) rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
 
         if(MoveValid()) Move();
+
+        if (isGrounded)
+        {
+            rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        }
+        else
+        {
+            rb.constraints = RigidbodyConstraints2D.None;
+        }
+
+        if (Input.GetKey(KeyCode.B))
+        {
+            rb.AddForce(Vector2.right * 30, ForceMode2D.Impulse);
+            rb.AddForce(Vector2.up * 30, ForceMode2D.Impulse);
+        }
+        
+
+        if(horizontal > 0) facing = 1;
+        if(horizontal < 0) facing = -1;
+        transform.localScale = new Vector3(facing, 1, 1);
+
     }
 
     void Move()
     {
-        hopTimer = hopCooldown;
-        rb.linearVelocity = new Vector2(horizontal * speed, hopStrenght);
+        rb.AddForce(Vector2.right * horizontal * horizontalForce, ForceMode2D.Impulse);
+        rb.AddForce(Vector2.up * verticalForce, ForceMode2D.Impulse);
     }
 
     bool MoveValid()
     {
-        if(Mathf.Abs(horizontal) > 0 && isGrounded && hopTimer <= 0) return true;
+        if(Mathf.Abs(horizontal) > 0 && isGrounded && Mathf.Abs(rb.linearVelocity.x) < 3) return true;
 
         return false;
     }
