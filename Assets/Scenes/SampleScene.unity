@@ -1521,7 +1521,9 @@ PrefabInstance:
       value: Frog
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1950459299758016663, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+    - {fileID: 5280482067128371108, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
