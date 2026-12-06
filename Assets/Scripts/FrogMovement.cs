@@ -31,11 +31,7 @@ public class FrogMovement : Movement
             rb.constraints = RigidbodyConstraints2D.None;
         }
 
-        if (Input.GetKey(KeyCode.B))
-        {
-            rb.AddForce(Vector2.right * 30, ForceMode2D.Impulse);
-            rb.AddForce(Vector2.up * 30, ForceMode2D.Impulse);
-        }
+        
         
 
         if(horizontal > 0) facing = 1;
