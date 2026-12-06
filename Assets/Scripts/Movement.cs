@@ -5,6 +5,7 @@ using UnityEngine;
 public class Movement : MonoBehaviour
 {
     public float speed;
+    public float airForce;
     public float speedMulti;
 
     public float jumpPower;

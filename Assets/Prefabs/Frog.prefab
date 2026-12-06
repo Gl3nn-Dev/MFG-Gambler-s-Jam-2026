@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6956799064460010193}
   - component: {fileID: 5167176068752219058}
-  m_Layer: 0
+  m_Layer: 18
   m_Name: Circle (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -102,7 +102,7 @@ GameObject:
   m_Component:
   - component: {fileID: 573703577520919310}
   - component: {fileID: 2910304083520680975}
-  m_Layer: 0
+  m_Layer: 18
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -194,7 +194,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8968609439871364839}
   - component: {fileID: 1578338165504819931}
-  m_Layer: 0
+  m_Layer: 18
   m_Name: Frog_Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -291,7 +291,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8406897342263235907}
   - component: {fileID: 7169123685546468607}
-  m_Layer: 0
+  m_Layer: 18
   m_Name: Circle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -383,7 +383,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5284472011322891362}
   - component: {fileID: 7758692499995793562}
-  m_Layer: 0
+  m_Layer: 18
   m_Name: Square (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -475,7 +475,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1342899875622835263}
   - component: {fileID: 7996415048303263618}
-  m_Layer: 0
+  m_Layer: 18
   m_Name: Circle (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -566,7 +566,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3723300120064223004}
-  m_Layer: 0
+  m_Layer: 18
   m_Name: GroundCheck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -600,7 +600,8 @@ GameObject:
   - component: {fileID: 5350019227313846971}
   - component: {fileID: 1269734514775154195}
   - component: {fileID: 7675661013583518223}
-  m_Layer: 0
+  - component: {fileID: 6054126686968385257}
+  m_Layer: 18
   m_Name: Frog
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -646,8 +647,8 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 256
-  hopCooldown: 0.8
-  hopStrenght: 8
+  horizontalForce: 7
+  verticalForce: 35
 --- !u!61 &1269734514775154195
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -707,8 +708,8 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 5
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_LinearDamping: 0.5
+  m_AngularDamping: 5
   m_GravityScale: 2
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -717,7 +718,19 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 0
+--- !u!114 &6054126686968385257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8903090142825131220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cedd17ad14cd9943b95499fa43068d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'

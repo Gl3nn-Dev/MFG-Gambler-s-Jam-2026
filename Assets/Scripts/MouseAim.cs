@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class MouseAim : MonoBehaviour
 {
+    public static MouseAim aim;
+
     public Transform frog;
     public Transform aimPoint;
     public LineRenderer tongue;
@@ -17,9 +19,20 @@ public class MouseAim : MonoBehaviour
     bool hasTarget;
     bool isShooting = false;
     Vector2 frogPosition;
-    
 
-    
+    GameObject hitObject;
+    public float pullForce = 40f;
+    public float arriveDistance = 0.5f;
+    public float boostForce = 8f;
+    public float maxPullTime = 2f;
+
+    public bool isPulling;
+
+    void Start()
+    {
+        aim = this;
+    }
+
 
     void Update()
     {
@@ -48,6 +61,7 @@ public class MouseAim : MonoBehaviour
                     closestDistance = distance;
                     shootpoint = hit[i].transform.position;
                     hasTarget = true;
+                    hitObject = hit[i].gameObject;
                     break;
                 }
 
@@ -87,8 +101,36 @@ public class MouseAim : MonoBehaviour
             yield return null;
         }
 
-        if(hit) PullTowardsTarget(target);
-        else power = 0;
+        if (hit)
+        {
+            isPulling = true;
+            Rigidbody2D rb = frog.GetComponent<Rigidbody2D>();
+            float timer = 0f;
+
+            if(hitObject.GetComponent<FlyMovement>() != null)
+            {
+                hitObject.GetComponent<FlyMovement>().GetGrabbed();
+            }
+
+            while(Vector2.Distance(frog.position, target) > arriveDistance && timer < maxPullTime)
+            {
+                timer += Time.deltaTime;
+
+                Vector2 dir = (target - (Vector2)frog.position).normalized;
+                rb.AddForce(dir * pullForce * (power/3));
+
+                tongue.SetPosition(0, frog.position);
+                tongue.SetPosition(1, target);
+
+                yield return new WaitForFixedUpdate();
+            }
+
+            // little boost when eaten fly
+            Vector2 boostdir = (target - (Vector2)frog.position).normalized;
+            rb.AddForce(boostdir * boostForce * (power/3), ForceMode2D.Impulse);
+            isPulling = false;
+        } 
+        power = 0;
 
         
         t = 0;
@@ -97,7 +139,7 @@ public class MouseAim : MonoBehaviour
             t += Time.deltaTime * tongueSpeed * 2f;
             Vector2 start = frog.position;
             tongue.SetPosition(0, start);
-            tongue.SetPosition(1, Vector2.Lerp(start, target, t));
+            tongue.SetPosition(1, Vector2.Lerp(target, start, t));
             yield return null;
         }
 
@@ -105,11 +147,4 @@ public class MouseAim : MonoBehaviour
         isShooting = false;
     }
 
-    void PullTowardsTarget(Vector2 target)
-    {
-        Vector2 dir = (target - (Vector2)frog.position).normalized;
-        frog.gameObject.GetComponent<Rigidbody2D>().AddForce(dir * 30 * (power / 3), ForceMode2D.Impulse);
-        power = 0;
-        hasTarget = false;
-    }
 }
