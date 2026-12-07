@@ -36,8 +36,8 @@ public class FrogMovement : Movement
         if (!isGrounded && MouseAim.aim.isPulling) AirControl();
         
 
-        if(horizontal > 0) facing = 1;
-        if(horizontal < 0) facing = -1;
+        //if(horizontal > 0) facing = 1;
+        //if(horizontal < 0) facing = -1;
         transform.localScale = new Vector3(facing, 1, 1);
 
     }
