@@ -36,6 +36,8 @@ public class MouseAim : MonoBehaviour
     public float pullGravity;
     public float normalGravity = 2.5f;
 
+    public float lockOnDistance = 0.75f;
+
     Coroutine tongueCo;
 
     SpriteRenderer glowSr;
@@ -96,7 +98,7 @@ public class MouseAim : MonoBehaviour
         Vector2 offset = Vector2.ClampMagnitude(mousePosition - frogPosition, radius);
         Vector2 aimPos = frogPosition + offset;
 
-        if(glowOnEnemy && Vector2.Distance(aimGlow.position, mousePosition) > 0.5f)
+        if(glowOnEnemy && Vector2.Distance(aimGlow.position, mousePosition) > lockOnDistance)
         {
             glowOnEnemy = false;
         }
@@ -106,7 +108,7 @@ public class MouseAim : MonoBehaviour
         hasTarget = false;
         float closestDistance = Mathf.Infinity;
 
-        Collider2D[] hit = Physics2D.OverlapCircleAll(aimGlow.position, 0.5f, allLayers);
+        Collider2D[] hit = Physics2D.OverlapCircleAll(aimGlow.position, lockOnDistance, allLayers);
 
         for(int i = 0; i < hit.Length; i++)
         {
@@ -131,7 +133,7 @@ public class MouseAim : MonoBehaviour
 
         
 
-        if (Input.GetKey(KeyCode.Mouse0))
+        if (Input.GetKey(KeyCode.Mouse0) && !frog.gameObject.GetComponent<FrogMovement>().stunned)
         {
             if(power > 0) power += Time.deltaTime * 10f / (0.3f + power/3);
             else power += Time.deltaTime * 7;
@@ -140,7 +142,7 @@ public class MouseAim : MonoBehaviour
         }
 
 
-        if (Input.GetKeyUp(KeyCode.Mouse0)  && timer <= 0)
+        if (Input.GetKeyUp(KeyCode.Mouse0)  && timer <= 0 && !frog.gameObject.GetComponent<FrogMovement>().stunned)
         {
             timer = 0.1f;
             Vector2 target = hasTarget ? shootpoint : (Vector2)aimGlow.position;

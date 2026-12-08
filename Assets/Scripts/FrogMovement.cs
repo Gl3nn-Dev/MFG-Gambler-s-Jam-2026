@@ -19,18 +19,26 @@ public class FrogMovement : Movement
     private float jumpPowerTimer = 0;
     private int facing = 1;
 
+    public LayerMask allmask;
+    public float KOCheckRadius = 1f;
+    public float KOCheckX = 1f;
+    public float KOCheckY = 1f;
+    public float KOTime;
+
 
     public override void Update()
     {
         base.Update();
 
-        RotateBack();
+        if(!MouseAim.aim.isPulling && !stunned) RotateBack();
 
         horizontal = Input.GetAxisRaw("Horizontal");
-        if (!isGrounded && MouseAim.aim.isPulling) AirControl();
+        if (!isGrounded && MouseAim.aim.isPulling && !stunned) AirControl();
 
-        if (isGrounded && Input.GetKey(KeyCode.Space)) jumpBuffer = jumpBufferTime;
+        if (isGrounded && Input.GetKey(KeyCode.Space) && !stunned) jumpBuffer = jumpBufferTime;
         jumpBuffer -= Time.deltaTime;
+
+        CheckKO();
     }
 
     void FixedUpdate()
@@ -38,13 +46,13 @@ public class FrogMovement : Movement
         hopTimer -= Time.fixedDeltaTime;
 
 
-        if(jumpBuffer > 0 && isGrounded)
+        if(jumpBuffer > 0 && isGrounded && !stunned)
         {
             Jump();
             jumpBuffer = 0;
             hopTimer = hopCooldown;
         }
-        else if(MoveValid() && hopTimer <= 0)
+        else if(MoveValid() && hopTimer <= 0 && !stunned)
         {
             SmallJump(); 
             hopTimer = hopCooldown;
@@ -95,5 +103,21 @@ public class FrogMovement : Movement
     {
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(transform.position, onGroundRadius);
+
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, KOCheckRadius);
+    }
+
+    void CheckKO()
+    {
+        Collider2D hit = Physics2D.OverlapCircle(transform.position, KOCheckRadius, allmask);
+
+        if(hit != null)
+        {
+            if(gameObject.GetComponent<Rigidbody2D>().linearVelocity.x > Mathf.Abs(KOCheckX) || gameObject.GetComponent<Rigidbody2D>().linearVelocity.y > Mathf.Abs(KOCheckY))
+            {
+                Stun(KOTime);
+            }
+        }
     }
 }

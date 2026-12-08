@@ -45,7 +45,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseAim
   frog: {fileID: 0}
-  aimPoint: {fileID: 0}
+  aimGlow: {fileID: 0}
+  customMouse: {fileID: 0}
   tongue: {fileID: 0}
   radius: 10
   allLayers:
@@ -54,7 +55,12 @@ MonoBehaviour:
   power: 0
   tongueSpeed: 6
   pullForce: 200
-  arriveDistance: 1.2
-  boostForce: 8
-  maxPullTime: 2
+  arriveDistance: 1
+  boostForce: 17
+  maxPullTime: 10
+  elevenMulti: 2
   isPulling: 0
+  glowOnEnemy: 0
+  pullGravity: 2.5
+  normalGravity: 2.5
+  lockOnDistance: 1.5
