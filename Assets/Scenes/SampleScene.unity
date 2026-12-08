@@ -1200,6 +1200,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+      propertyPath: airForce
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
       propertyPath: jumpPower
       value: 70
       objectReference: {fileID: 0}
@@ -1365,6 +1369,14 @@ PrefabInstance:
     - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
       propertyPath: maxPullTime
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
+      propertyPath: pullGravity
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
+      propertyPath: normalGravity
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 7759726856598690608, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
       propertyPath: m_LocalPosition.x

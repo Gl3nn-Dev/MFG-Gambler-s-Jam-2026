@@ -52,7 +52,6 @@ public class FrogMovement : Movement
 
 
 
-        rb.constraints = isGrounded ? RigidbodyConstraints2D.FreezeRotation : RigidbodyConstraints2D.None;
         transform.localScale = new Vector3(facing, 1, 1);
 
     }
