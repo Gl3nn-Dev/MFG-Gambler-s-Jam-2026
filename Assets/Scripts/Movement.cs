@@ -16,7 +16,7 @@ public class Movement : MonoBehaviour
 
     [SerializeField] Transform groundCheck;
     [SerializeField] float groundRadius = 0.15f;
-    [SerializeField] LayerMask groundLayer;
+    [SerializeField]  protected LayerMask groundLayer;
 
     protected Rigidbody2D rb;
     protected Collider2D coll;

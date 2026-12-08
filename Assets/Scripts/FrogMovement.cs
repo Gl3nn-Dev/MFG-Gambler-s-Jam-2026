@@ -9,6 +9,10 @@ public class FrogMovement : Movement
     private float jumpBuffer;
     public float jumpBufferTime = 0.15f;
 
+    public float onGroundRadius = 2;
+    public float uprightSpeed = 5f;
+    private bool onGround;
+
     private float horizontal;
     [SerializeField] float horizontalForce = 5;
     [SerializeField] float verticalForce = 5;
@@ -19,6 +23,8 @@ public class FrogMovement : Movement
     public override void Update()
     {
         base.Update();
+
+        RotateBack();
 
         horizontal = Input.GetAxisRaw("Horizontal");
         if (!isGrounded && MouseAim.aim.isPulling) AirControl();
@@ -74,5 +80,21 @@ public class FrogMovement : Movement
         if(Mathf.Abs(horizontal) > 0 && isGrounded && Mathf.Abs(rb.linearVelocity.x) < 3) return true;
 
         return false;
+    }
+
+    void RotateBack()
+    {
+        onGround = Physics2D.OverlapCircle(transform.position, onGroundRadius, groundLayer);
+        if (onGround && (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.D)))
+        {
+            rb.angularVelocity = 0;
+            rb.rotation = Mathf.LerpAngle(rb.rotation, 0, uprightSpeed * Time.fixedDeltaTime);
+        }
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(transform.position, onGroundRadius);
     }
 }

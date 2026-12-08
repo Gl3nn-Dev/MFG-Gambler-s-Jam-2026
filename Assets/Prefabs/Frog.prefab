@@ -790,7 +790,7 @@ GameObject:
   - component: {fileID: 8951104660315691527}
   m_Layer: 18
   m_Name: Frog
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -836,6 +836,10 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 256
+  hopCooldown: 0.65
+  jumpBufferTime: 0.15
+  onGroundRadius: 0.54
+  uprightSpeed: 5
   horizontalForce: 10
   verticalForce: 50
 --- !u!50 &7675661013583518223
