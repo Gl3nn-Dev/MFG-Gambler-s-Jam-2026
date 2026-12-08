@@ -7,7 +7,8 @@ public class MouseAim : MonoBehaviour
     public static MouseAim aim;
 
     public Transform frog;
-    public Transform aimPoint;
+    public Transform aimGlow;
+    public Transform customMouse;
     public LineRenderer tongue;
 
     public float radius;
@@ -25,36 +26,76 @@ public class MouseAim : MonoBehaviour
     public float arriveDistance = 0.5f;
     public float boostForce = 8f;
     public float maxPullTime = 2f;
+    private float timer;
 
     public bool isPulling;
+    public bool glowOnEnemy;
+
+    Coroutine tongueCo;
+
+    SpriteRenderer glowSr;
 
     void Start()
     {
         aim = this;
+        Cursor.visible = false;
+        glowSr = aimGlow.GetComponent<SpriteRenderer>();
     }
 
 
     void Update()
     {
-        if(isShooting) return;
-
         Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        customMouse.position = mousePosition;
+
         frogPosition = frog.position;
 
-        Vector2 offset = mousePosition - frogPosition;
-        offset = Vector2.ClampMagnitude(offset, radius);
+        if (isShooting)
+        {
+            if (Input.GetKeyDown(KeyCode.Mouse0) && isShooting)
+            {
+                if(tongueCo != null) StopCoroutine(tongueCo);
+                tongueCo = null;
+                isShooting = false;
+                isPulling = false;
+                tongue.enabled = false;
+                glowSr.enabled = false;
+                power = 0;
+                timer = 0.1f;
+            }
+          return;  
+        }
 
-        aimPoint.position = frogPosition + offset;
+        glowSr.enabled = glowOnEnemy;
+        
+
+        timer -= Time.deltaTime;
+
+        
+        
+
+
+
+        Vector2 offset = Vector2.ClampMagnitude(mousePosition - frogPosition, radius);
+        Vector2 aimPos = frogPosition + offset;
+
+        if(glowOnEnemy && Vector2.Distance(aimGlow.position, mousePosition) > 0.5f)
+        {
+            glowOnEnemy = false;
+        }
+
+        if(!glowOnEnemy) aimGlow.position = aimPos;
+
         hasTarget = false;
         float closestDistance = Mathf.Infinity;
 
-        Collider2D[] hit = Physics2D.OverlapCircleAll(aimPoint.position, 0.3f, allLayers);
+        Collider2D[] hit = Physics2D.OverlapCircleAll(aimGlow.position, 0.5f, allLayers);
 
         for(int i = 0; i < hit.Length; i++)
         {
             if (hit[i].CompareTag("Grabbable"))
             {
-                float distance = Vector2.Distance(aimPoint.position, hit[i].transform.position);
+                float distance = Vector2.Distance(aimGlow.position, hit[i].transform.position);
 
                 if(distance < closestDistance)
                 {
@@ -62,6 +103,8 @@ public class MouseAim : MonoBehaviour
                     shootpoint = hit[i].transform.position;
                     hasTarget = true;
                     hitObject = hit[i].gameObject;
+                    aimGlow.position = hit[i].transform.position;
+                    glowOnEnemy = true;
                     break;
                 }
 
@@ -69,16 +112,22 @@ public class MouseAim : MonoBehaviour
 
         }
 
+        
+
         if (Input.GetKey(KeyCode.Mouse0))
         {
-            power += Time.deltaTime * 7;
+            if(power > 0) power += ((Time.deltaTime * 7) / (power/3));
+            else power += Time.deltaTime * 7;
+            if(power > 11) power = 11;
+            
         }
 
 
-        if (Input.GetKeyUp(KeyCode.Mouse0))
+        if (Input.GetKeyUp(KeyCode.Mouse0)  && timer <= 0)
         {
-            Vector2 target = hasTarget ? shootpoint : (Vector2)aimPoint.position;
-            StartCoroutine(tongueRoutine(target, hasTarget));
+            timer = 0.1f;
+            Vector2 target = hasTarget ? shootpoint : (Vector2)aimGlow.position;
+            tongueCo = StartCoroutine(tongueRoutine(target, hasTarget));
             
         }
         
@@ -88,6 +137,7 @@ public class MouseAim : MonoBehaviour
     {
         isShooting = true;
         tongue.enabled = true;
+        glowSr.enabled = false;
 
 
         // extend
@@ -105,16 +155,16 @@ public class MouseAim : MonoBehaviour
         {
             isPulling = true;
             Rigidbody2D rb = frog.GetComponent<Rigidbody2D>();
-            float timer = 0f;
+            float countdown = 0f;
 
             if(hitObject.GetComponent<FlyMovement>() != null)
             {
                 hitObject.GetComponent<FlyMovement>().GetGrabbed();
             }
 
-            while(Vector2.Distance(frog.position, target) > arriveDistance && timer < maxPullTime)
+            while(Vector2.Distance(frog.position, target) > arriveDistance && countdown < maxPullTime)
             {
-                timer += Time.deltaTime;
+                countdown += Time.deltaTime;
 
                 Vector2 dir = (target - (Vector2)frog.position).normalized;
                 rb.AddForce(dir * pullForce * (power/3));
@@ -124,6 +174,8 @@ public class MouseAim : MonoBehaviour
 
                 yield return new WaitForFixedUpdate();
             }
+
+            glowOnEnemy = false;
 
             // little boost when eaten fly
             Vector2 boostdir = (target - (Vector2)frog.position).normalized;
