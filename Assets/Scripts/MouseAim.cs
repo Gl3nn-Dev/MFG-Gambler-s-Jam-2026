@@ -27,9 +27,14 @@ public class MouseAim : MonoBehaviour
     public float boostForce = 8f;
     public float maxPullTime = 2f;
     private float timer;
+    private float multiCounter;
+    public float elevenMulti;
 
     public bool isPulling;
     public bool glowOnEnemy;
+
+    public float pullGravity;
+    public float normalGravity = 2.5f;
 
     Coroutine tongueCo;
 
@@ -37,6 +42,7 @@ public class MouseAim : MonoBehaviour
 
     void Start()
     {
+        multiCounter = 1;
         aim = this;
         Cursor.visible = false;
         glowSr = aimGlow.GetComponent<SpriteRenderer>();
@@ -49,6 +55,10 @@ public class MouseAim : MonoBehaviour
         customMouse.position = mousePosition;
 
         frogPosition = frog.position;
+
+        if(isPulling) frog.GetComponent<Rigidbody2D>().gravityScale = pullGravity;
+        else frog.GetComponent<Rigidbody2D>().gravityScale = normalGravity;
+
 
         if (isShooting)
         {
@@ -73,7 +83,14 @@ public class MouseAim : MonoBehaviour
 
         
         
-
+        if(power == 11)
+        {
+            multiCounter = elevenMulti;
+        }
+        else
+        {
+            multiCounter = 1;
+        }
 
 
         Vector2 offset = Vector2.ClampMagnitude(mousePosition - frogPosition, radius);
@@ -116,7 +133,7 @@ public class MouseAim : MonoBehaviour
 
         if (Input.GetKey(KeyCode.Mouse0))
         {
-            if(power > 0) power += ((Time.deltaTime * 7) / (power/3));
+            if(power > 0) power += Time.deltaTime * 10f / (0.3f + power/3);
             else power += Time.deltaTime * 7;
             if(power > 11) power = 11;
             
@@ -145,7 +162,7 @@ public class MouseAim : MonoBehaviour
         while(t < 1f)
         {
             t += Time.deltaTime * tongueSpeed;
-            Vector2 start = frog.position;
+            Vector2 start = frogPosition;
             tongue.SetPosition(0, start);
             tongue.SetPosition(1, Vector2.Lerp(start, target, t));
             yield return null;
@@ -162,14 +179,14 @@ public class MouseAim : MonoBehaviour
                 hitObject.GetComponent<FlyMovement>().GetGrabbed();
             }
 
-            while(Vector2.Distance(frog.position, target) > arriveDistance && countdown < maxPullTime)
+            while(Vector2.Distance(frogPosition, target) > arriveDistance && countdown < maxPullTime)
             {
                 countdown += Time.deltaTime;
 
-                Vector2 dir = (target - (Vector2)frog.position).normalized;
-                rb.AddForce(dir * pullForce * (power/3));
+                Vector2 dir = (target - (Vector2)frogPosition).normalized;
+                rb.AddForce(dir * pullForce * (power/3) * multiCounter);
 
-                tongue.SetPosition(0, frog.position);
+                tongue.SetPosition(0, frogPosition);
                 tongue.SetPosition(1, target);
 
                 yield return new WaitForFixedUpdate();
@@ -178,8 +195,8 @@ public class MouseAim : MonoBehaviour
             glowOnEnemy = false;
 
             // little boost when eaten fly
-            Vector2 boostdir = (target - (Vector2)frog.position).normalized;
-            rb.AddForce(boostdir * boostForce * (power/3), ForceMode2D.Impulse);
+            Vector2 boostdir = (target - (Vector2)frogPosition).normalized;
+            rb.AddForce(boostdir * boostForce * (power/3) * multiCounter, ForceMode2D.Impulse);
             isPulling = false;
         } 
         power = 0;
@@ -189,7 +206,7 @@ public class MouseAim : MonoBehaviour
         while(t < 1f)
         {
             t += Time.deltaTime * tongueSpeed * 2f;
-            Vector2 start = frog.position;
+            Vector2 start = frogPosition;
             tongue.SetPosition(0, start);
             tongue.SetPosition(1, Vector2.Lerp(target, start, t));
             yield return null;

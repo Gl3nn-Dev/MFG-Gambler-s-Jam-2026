@@ -787,7 +787,6 @@ GameObject:
   - component: {fileID: 5279098556201905091}
   - component: {fileID: 5350019227313846971}
   - component: {fileID: 7675661013583518223}
-  - component: {fileID: 6054126686968385257}
   - component: {fileID: 8951104660315691527}
   m_Layer: 18
   m_Name: Frog
@@ -866,18 +865,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 0
---- !u!114 &6054126686968385257
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8903090142825131220}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2cedd17ad14cd9943b95499fa43068d3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!58 &8951104660315691527
 CircleCollider2D:
   m_ObjectHideFlags: 0

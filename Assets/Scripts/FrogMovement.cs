@@ -3,6 +3,11 @@ using UnityEngine;
 
 public class FrogMovement : Movement
 {
+    private float hopTimer;
+    public float hopCooldown = 0.65f;
+
+    private float jumpBuffer;
+    public float jumpBufferTime = 0.15f;
 
     private float horizontal;
     [SerializeField] float horizontalForce = 5;
@@ -15,29 +20,33 @@ public class FrogMovement : Movement
     {
         base.Update();
 
+        horizontal = Input.GetAxisRaw("Horizontal");
+        if (!isGrounded && MouseAim.aim.isPulling) AirControl();
+
+        if (isGrounded && Input.GetKey(KeyCode.Space)) jumpBuffer = jumpBufferTime;
+        jumpBuffer -= Time.deltaTime;
     }
 
     void FixedUpdate()
     {
-        horizontal = Input.GetAxisRaw("Horizontal");
+        hopTimer -= Time.fixedDeltaTime;
 
-        if(MoveValid()) SmallJump();
 
-        if (isGrounded)
+        if(jumpBuffer > 0 && isGrounded)
         {
-            rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+            Jump();
+            jumpBuffer = 0;
+            hopTimer = hopCooldown;
         }
-        else
+        else if(MoveValid() && hopTimer <= 0)
         {
-            rb.constraints = RigidbodyConstraints2D.None;
+            SmallJump(); 
+            hopTimer = hopCooldown;
         }
 
 
-        if (!isGrounded && MouseAim.aim.isPulling) AirControl();
-        
 
-        //if(horizontal > 0) facing = 1;
-        //if(horizontal < 0) facing = -1;
+        rb.constraints = isGrounded ? RigidbodyConstraints2D.FreezeRotation : RigidbodyConstraints2D.None;
         transform.localScale = new Vector3(facing, 1, 1);
 
     }
@@ -50,7 +59,14 @@ public class FrogMovement : Movement
 
     void AirControl()
     {
-        rb.AddForce(Vector2.right * horizontal * airForce, ForceMode2D.Impulse);
+        rb.AddForce(Vector2.right * horizontal * airForce * Time.deltaTime, ForceMode2D.Impulse);
+    }
+
+    void Jump()
+    {
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0); // so landing speed doesn't cancel it
+        rb.AddForce(Vector2.up * jumpPower, ForceMode2D.Impulse);
+        rb.AddForce(Vector2.right * (horizontalForce * 1.5f) * horizontal, ForceMode2D.Impulse);
     }
 
     bool MoveValid()
