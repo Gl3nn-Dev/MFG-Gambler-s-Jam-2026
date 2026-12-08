@@ -42,6 +42,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6009044723579181069}
   - component: {fileID: 2494638556932611854}
+  - component: {fileID: 7399906532089340528}
   m_Layer: 0
   m_Name: Bush Sprite
   m_TagString: Untagged
@@ -124,3 +125,24 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &7399906532089340528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5384788544489310680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 020df4828b96a4f479179ee11ae433b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CosAnimation
+  body: {fileID: 6009044723579181069}
+  squiseSpeed: 4
+  squiseAmplitude: 0.1
+  stretchSpeed: 2
+  stretchAmplitude: 0.1
+  rotateSpeed: 0
+  rotation: 0
+  hoverSpeed: 2
+  hoverAmplitude: 1

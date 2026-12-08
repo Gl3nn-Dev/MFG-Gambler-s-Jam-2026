@@ -30,8 +30,6 @@ public class FrogMovement : Movement
     {
         base.Update();
 
-        
-
         horizontal = Input.GetAxisRaw("Horizontal");
         if (!isGrounded && MouseAim.aim.isPulling && !stunned) AirControl();
 

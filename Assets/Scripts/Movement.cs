@@ -23,7 +23,6 @@ public class Movement : MonoBehaviour
     protected Animator anim;
 
 
-    
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -55,7 +54,11 @@ public class Movement : MonoBehaviour
     IEnumerator StunCoroutine(float sec)
     {
         stunned = true;
+        anim.enabled = true;
+        if(anim != null) anim.Play("Knocked Out"); 
         yield return new WaitForSeconds(sec);
+        if(anim != null) anim.Rebind();
+        anim.enabled = false;
         stunned = false;
     }
 
