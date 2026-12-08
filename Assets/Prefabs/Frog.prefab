@@ -1013,9 +1013,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   speed: 2
-  airForce: 1
+  airForce: 30
   speedMulti: 0
-  jumpPower: 20
+  jumpPower: 70
   stunned: 0
   isGrounded: 0
   groundCheck: {fileID: 3723300120064223004}
@@ -1028,7 +1028,14 @@ MonoBehaviour:
   onGroundRadius: 0.54
   uprightSpeed: 5
   horizontalForce: 10
-  verticalForce: 50
+  verticalForce: 40
+  allmask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  KOCheckRadius: 0.7
+  KOCheckX: 30
+  KOCheckY: 30
+  KOTime: 3
 --- !u!50 &7675661013583518223
 Rigidbody2D:
   serializedVersion: 5
