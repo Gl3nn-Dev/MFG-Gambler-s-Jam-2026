@@ -30,7 +30,7 @@ public class FrogMovement : Movement
     {
         base.Update();
 
-        if(!MouseAim.aim.isPulling && !stunned) RotateBack();
+        
 
         horizontal = Input.GetAxisRaw("Horizontal");
         if (!isGrounded && MouseAim.aim.isPulling && !stunned) AirControl();
@@ -45,6 +45,7 @@ public class FrogMovement : Movement
     {
         hopTimer -= Time.fixedDeltaTime;
 
+        if(!MouseAim.aim.isPulling && !stunned) RotateBack();
 
         if(jumpBuffer > 0 && isGrounded && !stunned)
         {

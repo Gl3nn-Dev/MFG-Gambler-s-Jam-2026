@@ -1200,16 +1200,40 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+      propertyPath: KOTime
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+      propertyPath: KOCheckX
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+      propertyPath: KOCheckY
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
       propertyPath: airForce
-      value: 20
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
       propertyPath: jumpPower
       value: 70
       objectReference: {fileID: 0}
     - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+      propertyPath: rollSpeedMax
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+      propertyPath: KOCheckRadius
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
       propertyPath: verticalForce
       value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+      propertyPath: allmask.m_Bits
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 8903090142825131220, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
       propertyPath: m_Name
@@ -1220,6 +1244,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+--- !u!1001 &1807465962
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5949877041395023922, guid: 8c192300a06bb3242bcb1ae0ecf0d13b, type: 3}
+      propertyPath: m_Name
+      value: Grab Point (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7160803974367602136, guid: 8c192300a06bb3242bcb1ae0ecf0d13b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 15.68
+      objectReference: {fileID: 0}
+    - target: {fileID: 7160803974367602136, guid: 8c192300a06bb3242bcb1ae0ecf0d13b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 10.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7160803974367602136, guid: 8c192300a06bb3242bcb1ae0ecf0d13b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7160803974367602136, guid: 8c192300a06bb3242bcb1ae0ecf0d13b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7160803974367602136, guid: 8c192300a06bb3242bcb1ae0ecf0d13b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7160803974367602136, guid: 8c192300a06bb3242bcb1ae0ecf0d13b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7160803974367602136, guid: 8c192300a06bb3242bcb1ae0ecf0d13b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7160803974367602136, guid: 8c192300a06bb3242bcb1ae0ecf0d13b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7160803974367602136, guid: 8c192300a06bb3242bcb1ae0ecf0d13b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7160803974367602136, guid: 8c192300a06bb3242bcb1ae0ecf0d13b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8c192300a06bb3242bcb1ae0ecf0d13b, type: 3}
 --- !u!1001 &2006529784
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1355,37 +1436,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 799903277}
     - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
-      propertyPath: aimPoint
-      value: 
-      objectReference: {fileID: 799903277}
-    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
-      propertyPath: boostForce
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
       propertyPath: customMouse
       value: 
       objectReference: {fileID: 1257066776}
-    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
-      propertyPath: elevenMulti
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
-      propertyPath: maxPullTime
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
-      propertyPath: pullGravity
-      value: 2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
-      propertyPath: normalGravity
-      value: 2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
-      propertyPath: arriveDistance
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7759726856598690608, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
       propertyPath: m_LocalPosition.x
       value: 16.49846
@@ -1661,6 +1714,7 @@ SceneRoots:
   - {fileID: 344918224}
   - {fileID: 568863756}
   - {fileID: 1009911237}
+  - {fileID: 1807465962}
   - {fileID: 182863571}
   - {fileID: 2110011787}
   - {fileID: 2006529784}
