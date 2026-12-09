@@ -5,16 +5,16 @@ public class UIManager : MonoBehaviour
 {
     public static UIManager UImanager;
 
-    public TextMeshProUGUI highestReachText;
+    public TextMeshProUGUI hightText;
 
     void Awake()
     {
         if(UImanager == null) UImanager = this;
     }
 
-    public void SetHighestReach(float reach)
+    public void SetHight(float reach)
     {
-        highestReachText.text = Mathf.RoundToInt(reach).ToString() + " Meter";
+        hightText.text = Mathf.RoundToInt(reach).ToString() + " Meter";
     }
 
 
