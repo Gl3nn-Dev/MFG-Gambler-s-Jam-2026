@@ -18,8 +18,6 @@ public class FlyMovement : Movement
     private Vector2 startpos;
     private bool moving;
 
-    public bool grabbed;
-
     
 
     void Start()
@@ -34,7 +32,6 @@ public class FlyMovement : Movement
     
     void FixedUpdate()
     {
-        if(grabbed) return;
 
         if (moving)
         {
@@ -79,15 +76,4 @@ public class FlyMovement : Movement
         Gizmos.DrawWireSphere(center, radius);
     }
 
-    public void GetGrabbed()
-    {
-        StartCoroutine(GrabbedCoroutine());
-    }
-
-    IEnumerator GrabbedCoroutine()
-    {
-        grabbed = true;
-        yield return new WaitForSeconds(1.5f);
-        grabbed = false;
-    }
 }

@@ -70,15 +70,7 @@ public class MouseAim : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.Mouse0) && isShooting)
             {
-                if(tongueCo != null) StopCoroutine(tongueCo);
-                tongueCo = null;
-                isShooting = false;
-                isPulling = false;
-                tongue.enabled = false;
-                tongueTip.gameObject.GetComponent<SpriteRenderer>().enabled = false;
-                glowSr.enabled = false;
-                power = 0;
-                timer = 0.1f;
+                stopTongue();
             }
           return;  
         }
@@ -136,6 +128,7 @@ public class MouseAim : MonoBehaviour
 
         }
 
+    
         
 
         if (Input.GetKey(KeyCode.Mouse0) && !frog.gameObject.GetComponent<FrogMovement>().stunned)
@@ -159,6 +152,8 @@ public class MouseAim : MonoBehaviour
 
     IEnumerator tongueRoutine(Vector2 target, bool hit)
     {
+        Transform targetTf = hit && hitObject != null ? hitObject.transform : null;
+
         isShooting = true;
         tongue.enabled = true;
         tongueTip.gameObject.GetComponent<SpriteRenderer>().enabled = true;
@@ -169,6 +164,8 @@ public class MouseAim : MonoBehaviour
         float t = 0;
         while(t < 1f)
         {
+            if (targetTf != null) target = targetTf.position;
+            else stopTongue();
             t += Time.deltaTime * tongueSpeed;
             Vector2 start = frogPosition;
             tongue.SetPosition(0, start);
@@ -183,13 +180,11 @@ public class MouseAim : MonoBehaviour
             Rigidbody2D rb = frog.GetComponent<Rigidbody2D>();
             float countdown = 0f;
 
-            if(hitObject.GetComponent<FlyMovement>() != null)
-            {
-                hitObject.GetComponent<FlyMovement>().GetGrabbed();
-            }
 
             while(Vector2.Distance(frogPosition, target) > arriveDistance && countdown < maxPullTime)
             {
+                if (targetTf != null) target = targetTf.position;
+                else stopTongue();
                 countdown += Time.deltaTime;
 
                 Vector2 dir = (target - (Vector2)frogPosition).normalized;
@@ -215,6 +210,8 @@ public class MouseAim : MonoBehaviour
         t = 0;
         while(t < 1f)
         {
+            if (targetTf != null) target = targetTf.position;
+            else stopTongue();
             t += Time.deltaTime * tongueSpeed * 2f;
             Vector2 start = frogPosition;
             tongue.SetPosition(0, start);
@@ -226,6 +223,19 @@ public class MouseAim : MonoBehaviour
         tongueTip.gameObject.GetComponent<SpriteRenderer>().enabled = false;
         tongue.enabled = false;
         isShooting = false;
+    }
+
+    void stopTongue()
+    {
+        if(tongueCo != null) StopCoroutine(tongueCo);
+        tongueCo = null;
+        isShooting = false;
+        isPulling = false;
+        tongue.enabled = false;
+        tongueTip.gameObject.GetComponent<SpriteRenderer>().enabled = false;
+        glowSr.enabled = false;
+        power = 0;
+        timer = 0.1f;
     }
 
 }

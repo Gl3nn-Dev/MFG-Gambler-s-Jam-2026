@@ -65,6 +65,22 @@ public class FrogMovement : Movement
 
         lastVel = rb.linearVelocity;
 
+        if(Mathf.Abs(rb.angularVelocity) < 300 && isGrounded)
+        {
+            float spin = Mathf.Abs(rb.angularVelocity); // read BEFORE zeroing
+            rb.angularVelocity = 0;
+
+            
+            
+            if(spin < 20 && Mathf.Abs(Mathf.DeltaAngle(rb.rotation, 0)) < 10)
+                rb.rotation = 0;
+            else
+                rb.MoveRotation(Mathf.LerpAngle(rb.rotation, 0, uprightSpeed * Time.fixedDeltaTime));
+            
+            
+            
+        }
+
     }
 
     void SmallJump()
@@ -111,7 +127,7 @@ public class FrogMovement : Movement
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if(collision.gameObject.layer == ingoreKOMask) return;
+        if((ingoreKOMask.value & (1 << collision.gameObject.layer)) != 0) return;
 
         if(Mathf.Abs(lastVel.x) > KOCheckX || Mathf.Abs(lastVel.y) > KOCheckY)
             {
