@@ -1,5 +1,6 @@
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class FrogMovement : Movement
 {
@@ -19,11 +20,13 @@ public class FrogMovement : Movement
     private float jumpPowerTimer = 0;
     private int facing = 1;
 
-    public LayerMask allmask;
-    public float KOCheckRadius = 1f;
     public float KOCheckX = 1f;
     public float KOCheckY = 1f;
     public float KOTime;
+
+    public LayerMask ingoreKOMask;
+
+    Vector2 lastVel;
 
 
     public override void Update()
@@ -36,7 +39,6 @@ public class FrogMovement : Movement
         if (isGrounded && Input.GetKey(KeyCode.Space) && !stunned) jumpBuffer = jumpBufferTime;
         jumpBuffer -= Time.deltaTime;
 
-        CheckKO();
     }
 
     void FixedUpdate()
@@ -60,6 +62,8 @@ public class FrogMovement : Movement
 
 
         transform.localScale = new Vector3(facing, 1, 1);
+
+        lastVel = rb.linearVelocity;
 
     }
 
@@ -103,20 +107,15 @@ public class FrogMovement : Movement
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(transform.position, onGroundRadius);
 
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, KOCheckRadius);
     }
 
-    void CheckKO()
+    void OnCollisionEnter2D(Collision2D collision)
     {
-        Collider2D hit = Physics2D.OverlapCircle(transform.position, KOCheckRadius, allmask);
+        if(collision.gameObject.layer == ingoreKOMask) return;
 
-        if(hit != null)
-        {
-            if(Mathf.Abs(gameObject.GetComponent<Rigidbody2D>().linearVelocity.x) > KOCheckX || Mathf.Abs(gameObject.GetComponent<Rigidbody2D>().linearVelocity.y) > KOCheckY)
+        if(Mathf.Abs(lastVel.x) > KOCheckX || Mathf.Abs(lastVel.y) > KOCheckY)
             {
                 Stun(KOTime);
             }
-        }
     }
 }

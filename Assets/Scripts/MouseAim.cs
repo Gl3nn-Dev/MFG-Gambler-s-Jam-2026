@@ -9,6 +9,7 @@ public class MouseAim : MonoBehaviour
     public Transform frog;
     public Transform aimGlow;
     public Transform customMouse;
+    public Transform tongueTip;
     public LineRenderer tongue;
 
     public float radius;
@@ -40,6 +41,8 @@ public class MouseAim : MonoBehaviour
 
     Coroutine tongueCo;
 
+
+
     SpriteRenderer glowSr;
 
     void Start()
@@ -48,6 +51,7 @@ public class MouseAim : MonoBehaviour
         aim = this;
         Cursor.visible = false;
         glowSr = aimGlow.GetComponent<SpriteRenderer>();
+        tongueTip.gameObject.GetComponent<SpriteRenderer>().enabled = false;
     }
 
 
@@ -71,6 +75,7 @@ public class MouseAim : MonoBehaviour
                 isShooting = false;
                 isPulling = false;
                 tongue.enabled = false;
+                tongueTip.gameObject.GetComponent<SpriteRenderer>().enabled = false;
                 glowSr.enabled = false;
                 power = 0;
                 timer = 0.1f;
@@ -156,6 +161,7 @@ public class MouseAim : MonoBehaviour
     {
         isShooting = true;
         tongue.enabled = true;
+        tongueTip.gameObject.GetComponent<SpriteRenderer>().enabled = true;
         glowSr.enabled = false;
 
 
@@ -167,6 +173,7 @@ public class MouseAim : MonoBehaviour
             Vector2 start = frogPosition;
             tongue.SetPosition(0, start);
             tongue.SetPosition(1, Vector2.Lerp(start, target, t));
+            tongueTip.position = Vector2.Lerp(start, target, t);
             yield return null;
         }
 
@@ -190,6 +197,7 @@ public class MouseAim : MonoBehaviour
 
                 tongue.SetPosition(0, frogPosition);
                 tongue.SetPosition(1, target);
+                tongueTip.position = target;
 
                 yield return new WaitForFixedUpdate();
             }
@@ -211,9 +219,11 @@ public class MouseAim : MonoBehaviour
             Vector2 start = frogPosition;
             tongue.SetPosition(0, start);
             tongue.SetPosition(1, Vector2.Lerp(target, start, t));
+            tongueTip.position = Vector2.Lerp(target, start, t);
             yield return null;
         }
 
+        tongueTip.gameObject.GetComponent<SpriteRenderer>().enabled = false;
         tongue.enabled = false;
         isShooting = false;
     }
