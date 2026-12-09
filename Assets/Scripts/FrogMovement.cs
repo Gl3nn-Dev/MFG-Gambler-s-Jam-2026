@@ -65,20 +65,15 @@ public class FrogMovement : Movement
 
         lastVel = rb.linearVelocity;
 
-        if(Mathf.Abs(rb.angularVelocity) < 300 && isGrounded)
+        if(Mathf.Abs(rb.angularVelocity) < 300 && isGrounded && !stunned)
         {
             float spin = Mathf.Abs(rb.angularVelocity); // read BEFORE zeroing
             rb.angularVelocity = 0;
 
-            
-            
             if(spin < 20 && Mathf.Abs(Mathf.DeltaAngle(rb.rotation, 0)) < 10)
                 rb.rotation = 0;
             else
                 rb.MoveRotation(Mathf.LerpAngle(rb.rotation, 0, uprightSpeed * Time.fixedDeltaTime));
-            
-            
-            
         }
 
     }

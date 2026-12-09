@@ -292,7 +292,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5465802623683156900, guid: 05e0c339d585d9d43acccd45a5c13123, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 30.34
+      value: 22.21
       objectReference: {fileID: 0}
     - target: {fileID: 5465802623683156900, guid: 05e0c339d585d9d43acccd45a5c13123, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1692,10 +1692,6 @@ PrefabInstance:
     - target: {fileID: 1937059486228625943, guid: 433659276a1ec6c41ace109de013bbe2, type: 3}
       propertyPath: m_Name
       value: TongueTip
-      objectReference: {fileID: 0}
-    - target: {fileID: 3421976875529433004, guid: 433659276a1ec6c41ace109de013bbe2, type: 3}
-      propertyPath: m_SortingOrder
-      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8298584599563489425, guid: 433659276a1ec6c41ace109de013bbe2, type: 3}
       propertyPath: m_LocalPosition.x
