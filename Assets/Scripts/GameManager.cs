@@ -6,9 +6,11 @@ public class GameManager : MonoBehaviour
 
     public float highestReach;
     public float xCordToMeter = 1;
+    public Transform highestBar;
 
     private GameObject player;
     private float startYCord;
+    private float highestWorldY;
 
     void Awake()
     {
@@ -19,21 +21,25 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        highestReach = 0;
         startYCord = player.transform.position.y;
+        highestWorldY = startYCord;
+        highestReach = 0;
+
     }
 
     void Update()
     {
         SetReach();
+        highestBar.position = new Vector2(highestBar.position.x, highestWorldY);
     }
 
     void SetReach()
     {
-        float yCordPlayer = player.transform.position.y - startYCord;
+        float y = player.transform.position.y;
+        if (y > highestWorldY) highestWorldY = y;
 
-        if(yCordPlayer > highestReach) highestReach = yCordPlayer;
-        UIManager.UImanager.SetHight(yCordPlayer * xCordToMeter);
+        highestReach = highestWorldY - startYCord;
+        UIManager.UImanager.SetHight((y - startYCord) * xCordToMeter);
     }
 
 
