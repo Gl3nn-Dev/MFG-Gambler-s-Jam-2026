@@ -122,7 +122,11 @@ public class MouseAim : MonoBehaviour
 
         if (Input.GetKey(KeyCode.Mouse0) && !frog.gameObject.GetComponent<FrogMovement>().stunned)
         {
-            if(power > 0) power += Time.deltaTime * 10f / (0.3f + power/3);
+            if(power > 0)
+            {
+                float slow = Mathf.Lerp(1f, 0.1f, Mathf.InverseLerp(7f, 11f, power));
+               power += Time.deltaTime * 10f / (0.3f + power/3) * slow; 
+            } 
             else power += Time.deltaTime * 7;
             if(power > 11) power = 11;
             
