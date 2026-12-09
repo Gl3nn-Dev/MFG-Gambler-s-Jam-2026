@@ -33,7 +33,7 @@ public class GameManager : MonoBehaviour
         float yCordPlayer = player.transform.position.y - startYCord;
 
         if(yCordPlayer > highestReach) highestReach = yCordPlayer;
-        UIManager.UImanager.SetHighestReach(highestReach);
+        UIManager.UImanager.SetHight(yCordPlayer * xCordToMeter);
     }
 
 

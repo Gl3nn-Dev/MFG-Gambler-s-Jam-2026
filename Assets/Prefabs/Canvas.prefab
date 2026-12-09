@@ -458,7 +458,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 957a8949816c9004091a65ae605c0bc6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
-  highestReachText: {fileID: 7524526860606192458}
+  hightText: {fileID: 7524526860606192458}
 --- !u!1 &6208329995024601364
 GameObject:
   m_ObjectHideFlags: 0
