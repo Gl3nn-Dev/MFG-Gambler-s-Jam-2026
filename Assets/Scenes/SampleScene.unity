@@ -347,6 +347,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -472,6 +473,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70aa19251b67a4c4288ee7724464b40c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraScript
+  smoothTime: 0.2
+  followOffset: {x: 0, y: 0}
+  shakeMultiplier: 0.15
+  maxMagnitude: 0.8
+  shakeDuration: 0.3
+  shakeFrequency: 25
 --- !u!1001 &568863756
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1200,40 +1219,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
-      propertyPath: KOTime
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
-      propertyPath: KOCheckX
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
-      propertyPath: KOCheckY
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
-      propertyPath: airForce
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
-      propertyPath: jumpPower
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
-      propertyPath: rollSpeedMax
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
-      propertyPath: KOCheckRadius
-      value: 0.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
-      propertyPath: verticalForce
-      value: 40
-      objectReference: {fileID: 0}
-    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
       propertyPath: allmask.m_Bits
-      value: 4294967295
+      value: 4352
       objectReference: {fileID: 0}
     - target: {fileID: 8903090142825131220, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
       propertyPath: m_Name

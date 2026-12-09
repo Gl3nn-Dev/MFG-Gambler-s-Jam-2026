@@ -1031,7 +1031,7 @@ MonoBehaviour:
   verticalForce: 40
   allmask:
     serializedVersion: 2
-    m_Bits: 267575
+    m_Bits: 4352
   KOCheckRadius: 0.7
   KOCheckX: 30
   KOCheckY: 30
