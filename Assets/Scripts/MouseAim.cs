@@ -1,4 +1,5 @@
 using System.Collections;
+using NUnit.Framework;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -95,41 +96,29 @@ public class MouseAim : MonoBehaviour
         Vector2 offset = Vector2.ClampMagnitude(mousePosition - frogPosition, radius);
         Vector2 aimPos = frogPosition + offset;
 
-        if(glowOnEnemy && Vector2.Distance(aimGlow.position, mousePosition) > lockOnDistance)
-        {
-            glowOnEnemy = false;
-        }
-
-        if(!glowOnEnemy) aimGlow.position = aimPos;
-
         hasTarget = false;
         float closestDistance = Mathf.Infinity;
 
-        Collider2D[] hit = Physics2D.OverlapCircleAll(aimGlow.position, lockOnDistance, allLayers);
+        
+        Collider2D[] hit = Physics2D.OverlapCircleAll(aimPos, lockOnDistance, allLayers);
 
         for(int i = 0; i < hit.Length; i++)
         {
-            if (hit[i].CompareTag("Grabbable"))
+            if (!hit[i].CompareTag("Grabbable")) continue;
+            
+            float distance = Vector2.Distance(aimPos, hit[i].transform.position);
+
+            if(distance < closestDistance)
             {
-                float distance = Vector2.Distance(aimGlow.position, hit[i].transform.position);
-
-                if(distance < closestDistance)
-                {
-                    closestDistance = distance;
-                    shootpoint = hit[i].transform.position;
-                    hasTarget = true;
-                    hitObject = hit[i].gameObject;
-                    aimGlow.position = hit[i].transform.position;
-                    glowOnEnemy = true;
-                    break;
-                }
-
+                closestDistance = distance;
+                shootpoint = hit[i].transform.position;
+                hitObject = hit[i].gameObject;
+                hasTarget = true;
             }
-
         }
 
-    
-        
+        glowOnEnemy = hasTarget;
+        aimGlow.position = hasTarget ? shootpoint : aimPos;
 
         if (Input.GetKey(KeyCode.Mouse0) && !frog.gameObject.GetComponent<FrogMovement>().stunned)
         {

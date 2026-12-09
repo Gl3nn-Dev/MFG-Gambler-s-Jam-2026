@@ -34,7 +34,7 @@ public class BirdScript : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if(collision.gameObject.layer != playerLayer) return;
+        if((playerLayer.value & (1 << collision.gameObject.layer)) == 0) return;
 
         hit = true;
     }

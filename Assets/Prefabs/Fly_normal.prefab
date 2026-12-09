@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 630114001555668313}
   - component: {fileID: 700062022686032434}
   - component: {fileID: 7349219900270743308}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: pixil-frame-0 - 2026-12-06T162300.125_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -155,7 +155,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5593756688894661694}
   - component: {fileID: 7737091527961277235}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: fly sprite all
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -211,7 +211,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8412357013439254987}
   - component: {fileID: 987621901350633612}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Fly Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -384,7 +384,6 @@ MonoBehaviour:
   pauseMin: 1
   pauseMax: 4
   duration: 1
-  grabbed: 0
 --- !u!58 &7443487560356160148
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -444,7 +443,7 @@ GameObject:
   - component: {fileID: 106965007417699320}
   - component: {fileID: 7860514367946390120}
   - component: {fileID: 4578337917099386715}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: pixil-frame-0 - 2026-12-06T162300.125_0 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1010045829070914757}
   - component: {fileID: 3408803024740401782}
   - component: {fileID: 8934632831160915886}
-  m_Layer: 0
+  m_Layer: 19
   m_Name: Wings
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -226,7 +226,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f6919e673aabdb4f8aba24439b60185, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  baseSpeed: 0
+  baseSpeed: -5
   randomSpeed: 1
   playerLayer:
     serializedVersion: 2
@@ -243,7 +243,7 @@ GameObject:
   - component: {fileID: 719327495368294251}
   - component: {fileID: 6515235751705064416}
   - component: {fileID: 8495073856995826458}
-  m_Layer: 0
+  m_Layer: 19
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
