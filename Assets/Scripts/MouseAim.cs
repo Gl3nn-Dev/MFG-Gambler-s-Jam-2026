@@ -152,7 +152,8 @@ public class MouseAim : MonoBehaviour
 
     IEnumerator tongueRoutine(Vector2 target, bool hit)
     {
-        Transform targetTf = hit && hitObject != null ? hitObject.transform : null;
+        bool hadTarget = hit && hitObject != null;
+        Transform targetTf = hadTarget ? hitObject.transform : null;
 
         isShooting = true;
         tongue.enabled = true;
@@ -164,8 +165,11 @@ public class MouseAim : MonoBehaviour
         float t = 0;
         while(t < 1f)
         {
-            if (targetTf != null) target = targetTf.position;
-            else stopTongue();
+            if (hadTarget)
+            {
+                if (targetTf != null) target = targetTf.position;
+                else { stopTongue(); yield break; }
+            }
             t += Time.deltaTime * tongueSpeed;
             Vector2 start = frogPosition;
             tongue.SetPosition(0, start);
@@ -183,8 +187,11 @@ public class MouseAim : MonoBehaviour
 
             while(Vector2.Distance(frogPosition, target) > arriveDistance && countdown < maxPullTime)
             {
+                if (hadTarget)
+            {
                 if (targetTf != null) target = targetTf.position;
-                else stopTongue();
+                else { stopTongue(); yield break; }
+            }
                 countdown += Time.deltaTime;
 
                 Vector2 dir = (target - (Vector2)frogPosition).normalized;
@@ -210,8 +217,11 @@ public class MouseAim : MonoBehaviour
         t = 0;
         while(t < 1f)
         {
-            if (targetTf != null) target = targetTf.position;
-            else stopTongue();
+            if (hadTarget)
+            {
+                if (targetTf != null) target = targetTf.position;
+                else { stopTongue(); yield break; }
+            }
             t += Time.deltaTime * tongueSpeed * 2f;
             Vector2 start = frogPosition;
             tongue.SetPosition(0, start);
