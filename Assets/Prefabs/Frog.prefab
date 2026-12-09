@@ -1029,13 +1029,12 @@ MonoBehaviour:
   uprightSpeed: 5
   horizontalForce: 10
   verticalForce: 40
-  allmask:
-    serializedVersion: 2
-    m_Bits: 256
-  KOCheckRadius: 0.7
   KOCheckX: 30
   KOCheckY: 30
   KOTime: 3
+  ingoreKOMask:
+    serializedVersion: 2
+    m_Bits: 300032
 --- !u!50 &7675661013583518223
 Rigidbody2D:
   serializedVersion: 5
