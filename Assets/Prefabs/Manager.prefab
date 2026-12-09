@@ -47,6 +47,7 @@ MonoBehaviour:
   frog: {fileID: 0}
   aimGlow: {fileID: 0}
   customMouse: {fileID: 0}
+  tongueTip: {fileID: 0}
   tongue: {fileID: 0}
   radius: 10
   allLayers:
@@ -56,9 +57,9 @@ MonoBehaviour:
   tongueSpeed: 6
   pullForce: 200
   arriveDistance: 1
-  boostForce: 17
+  boostForce: 20
   maxPullTime: 10
-  elevenMulti: 2
+  elevenMulti: 3
   isPulling: 0
   glowOnEnemy: 0
   pullGravity: 2.5
