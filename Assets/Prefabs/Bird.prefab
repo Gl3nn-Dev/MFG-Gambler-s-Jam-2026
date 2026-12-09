@@ -231,7 +231,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 262144
-  lifeTime: 15
+  lifeTime: 25
 --- !u!1 &3948051199970599546
 GameObject:
   m_ObjectHideFlags: 0
