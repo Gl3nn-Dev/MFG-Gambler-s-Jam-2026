@@ -1218,10 +1218,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
-      propertyPath: allmask.m_Bits
-      value: 4352
-      objectReference: {fileID: 0}
     - target: {fileID: 8903090142825131220, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
       propertyPath: m_Name
       value: Frog

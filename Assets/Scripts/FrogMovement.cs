@@ -113,7 +113,7 @@ public class FrogMovement : Movement
 
         if(hit != null)
         {
-            if(gameObject.GetComponent<Rigidbody2D>().linearVelocity.x > Mathf.Abs(KOCheckX) || gameObject.GetComponent<Rigidbody2D>().linearVelocity.y > Mathf.Abs(KOCheckY))
+            if(Mathf.Abs(gameObject.GetComponent<Rigidbody2D>().linearVelocity.x) > KOCheckX || Mathf.Abs(gameObject.GetComponent<Rigidbody2D>().linearVelocity.y) > KOCheckY)
             {
                 Stun(KOTime);
             }
