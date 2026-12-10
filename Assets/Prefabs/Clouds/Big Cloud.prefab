@@ -161,7 +161,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cloud
   speed: 3
-  lifeTime: 30
+  lifeTime: 60
 --- !u!50 &-2551866000539277964
 Rigidbody2D:
   serializedVersion: 5
