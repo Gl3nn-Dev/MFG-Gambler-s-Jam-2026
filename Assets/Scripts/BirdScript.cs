@@ -28,7 +28,7 @@ public class BirdScript : MonoBehaviour
     {
         if (hit)
         {
-            rb.gravityScale = 2;
+            rb.gravityScale = 3;
         }
     }
 

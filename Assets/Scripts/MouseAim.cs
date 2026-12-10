@@ -42,14 +42,16 @@ public class MouseAim : MonoBehaviour
 
     Coroutine tongueCo;
 
-
-
     SpriteRenderer glowSr;
+
+    void Awake()
+    {
+        if(aim == null) aim = this;
+    }
 
     void Start()
     {
         multiCounter = 1;
-        aim = this;
         Cursor.visible = false;
         glowSr = aimGlow.GetComponent<SpriteRenderer>();
         tongueTip.gameObject.GetComponent<SpriteRenderer>().enabled = false;

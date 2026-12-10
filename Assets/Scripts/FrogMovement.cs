@@ -14,6 +14,8 @@ public class FrogMovement : Movement
     public float uprightSpeed = 5f;
     private bool onGround;
 
+    public ParticleSystem particle;
+
     private float horizontal;
     [SerializeField] float horizontalForce = 5;
     [SerializeField] float verticalForce = 5;
@@ -38,6 +40,21 @@ public class FrogMovement : Movement
 
         if (isGrounded && Input.GetKey(KeyCode.Space) && !stunned) jumpBuffer = jumpBufferTime;
         jumpBuffer -= Time.deltaTime;
+
+        if(MouseAim.aim.power < 11)
+        {
+            var main = particle.main;
+            main.startColor = Color.green;
+            var emission = particle.emission;
+            emission.rateOverTime = 10 * MouseAim.aim.power;
+        }else if(MouseAim.aim.power == 11)
+        {
+            var main = particle.main;
+            main.startColor = Color.red;
+            var emission = particle.emission;
+            emission.rateOverTime = 50 * MouseAim.aim.power;
+        }
+        
 
     }
 
@@ -127,6 +144,7 @@ public class FrogMovement : Movement
         if(Mathf.Abs(lastVel.x) > KOCheckX || Mathf.Abs(lastVel.y) > KOCheckY)
             {
                 Stun(KOTime);
+                MouseAim.aim.power = 0;
             }
     }
 }
