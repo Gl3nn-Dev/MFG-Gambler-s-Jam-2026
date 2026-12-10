@@ -18,6 +18,7 @@ public class CameraScript : MonoBehaviour
 
     private Vector2 velocity;
     private Vector2 basePos;
+    
 
     private float currentShakeDuration;
     private float currentShakeMagnitude;
