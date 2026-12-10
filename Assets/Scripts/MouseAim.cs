@@ -27,6 +27,7 @@ public class MouseAim : MonoBehaviour
     public float pullForce = 40f;
     public float arriveDistance = 0.5f;
     public float boostForce = 8f;
+    public ParticleSystem boostEffect;
     public float maxPullTime = 2f;
     private float timer;
     private float multiCounter;
@@ -204,6 +205,7 @@ public class MouseAim : MonoBehaviour
             // little boost when eaten fly
             Vector2 boostdir = (target - (Vector2)frogPosition).normalized;
             rb.AddForce(boostdir * boostForce * (power/3) * multiCounter, ForceMode2D.Impulse);
+            boostEffect.Play();
             isPulling = false;
         } 
         power = 0;

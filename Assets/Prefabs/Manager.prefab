@@ -50,7 +50,7 @@ MonoBehaviour:
   customMouse: {fileID: 0}
   tongueTip: {fileID: 0}
   tongue: {fileID: 0}
-  radius: 10
+  radius: 15
   allLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -59,13 +59,14 @@ MonoBehaviour:
   pullForce: 200
   arriveDistance: 1
   boostForce: 20
+  boostEffect: {fileID: 8433060900654951916, guid: 744e6e7a117634249b01c943cc0dcea1, type: 3}
   maxPullTime: 10
   elevenMulti: 3
   isPulling: 0
   glowOnEnemy: 0
   pullGravity: 2.5
   normalGravity: 2.5
-  lockOnDistance: 1.5
+  lockOnDistance: 1.8
 --- !u!114 &8501581635855580854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -80,3 +81,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   highestReach: 0
   xCordToMeter: 1
+  highestBar: {fileID: 0}
