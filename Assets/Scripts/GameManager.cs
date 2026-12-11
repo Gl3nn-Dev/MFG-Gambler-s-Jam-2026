@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -7,6 +8,7 @@ public class GameManager : MonoBehaviour
     public float highestReach;
     public float xCordToMeter = 1;
     public Transform highestBar;
+    public TextMeshProUGUI highestText;
 
     private GameObject player;
     private float startYCord;
@@ -24,13 +26,13 @@ public class GameManager : MonoBehaviour
         startYCord = player.transform.position.y;
         highestWorldY = startYCord;
         highestReach = 0;
-
     }
 
     void Update()
     {
+        highestText.text = Mathf.RoundToInt(highestWorldY * xCordToMeter).ToString() + "m";
         SetReach();
-        highestBar.position = new Vector2(highestBar.position.x, highestWorldY);
+        highestBar.position = new Vector2(player.transform.position.x, highestWorldY);
     }
 
     void SetReach()
