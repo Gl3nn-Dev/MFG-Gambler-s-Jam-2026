@@ -24,8 +24,14 @@ public class MouseAim : MonoBehaviour
     Vector2 frogPosition;
 
     GameObject hitObject;
+
     public float pullForce = 40f;
     public float arriveDistance = 0.5f;
+    public float arriveSpeedScale = 0.1f;  // extra distance per unit of speed
+    public float maxArriveDistance = 3f;
+
+
+    public float currentarriveDistance = 0.5f;
     public float boostForce = 8f;
     public ParticleSystem boostEffect;
     public float maxPullTime = 2f;
@@ -181,9 +187,13 @@ public class MouseAim : MonoBehaviour
             float countdown = 0f;
 
 
-            while(Vector2.Distance(frogPosition, target) > arriveDistance && countdown < maxPullTime)
+            while(countdown < maxPullTime)
             {
-                if (hadTarget)
+                currentarriveDistance = Mathf.Min(arriveDistance + rb.linearVelocity.magnitude * arriveSpeedScale, maxArriveDistance);
+
+                if(Vector2.Distance(frogPosition, target) <= currentarriveDistance) break;
+
+            if (hadTarget)
             {
                 if (targetTf != null) target = targetTf.position;
                 else { stopTongue(); yield break; }
