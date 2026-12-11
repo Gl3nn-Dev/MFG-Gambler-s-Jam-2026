@@ -61,7 +61,7 @@ MonoBehaviour:
   boostForce: 20
   boostEffect: {fileID: 8433060900654951916, guid: 744e6e7a117634249b01c943cc0dcea1, type: 3}
   maxPullTime: 10
-  elevenMulti: 3
+  elevenMulti: 4
   isPulling: 0
   glowOnEnemy: 0
   pullGravity: 2.5

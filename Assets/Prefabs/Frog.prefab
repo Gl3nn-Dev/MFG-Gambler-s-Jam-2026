@@ -5872,7 +5872,7 @@ MonoBehaviour:
   KOTime: 3
   ingoreKOMask:
     serializedVersion: 2
-    m_Bits: 300032
+    m_Bits: 300033
 --- !u!50 &7675661013583518223
 Rigidbody2D:
   serializedVersion: 5
