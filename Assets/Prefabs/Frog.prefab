@@ -5850,7 +5850,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   speed: 2
-  airForce: 30
+  airForce: 60
   speedMulti: 0
   jumpPower: 70
   stunned: 0
