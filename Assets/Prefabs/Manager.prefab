@@ -85,7 +85,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   highestReach: 0
-  xCordToMeter: 3
+  xCordToMeter: 2
   highestBar: {fileID: 0}
   highestText: {fileID: 0}
 --- !u!114 &3513078754649201532
