@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7759726856598690608}
   - component: {fileID: 5264756998060164687}
   - component: {fileID: 8501581635855580854}
+  - component: {fileID: 3513078754649201532}
   m_Layer: 0
   m_Name: Manager
   m_TagString: Untagged
@@ -57,7 +58,7 @@ MonoBehaviour:
   power: 0
   tongueSpeed: 6
   pullForce: 200
-  arriveDistance: 1
+  arriveDistance: 2
   boostForce: 20
   boostEffect: {fileID: 8433060900654951916, guid: 744e6e7a117634249b01c943cc0dcea1, type: 3}
   maxPullTime: 10
@@ -82,3 +83,18 @@ MonoBehaviour:
   highestReach: 0
   xCordToMeter: 1
   highestBar: {fileID: 0}
+--- !u!114 &3513078754649201532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8612284778822252773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e4a09819baf9a542a522975d9cf3b03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  spawnedObject: {fileID: 0}
+  amount: 5000
+  spawnRadius: 500
