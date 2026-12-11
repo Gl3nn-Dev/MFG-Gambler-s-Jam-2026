@@ -62,6 +62,7 @@ public class MouseAim : MonoBehaviour
         Cursor.visible = false;
         glowSr = aimGlow.GetComponent<SpriteRenderer>();
         tongueTip.gameObject.GetComponent<SpriteRenderer>().enabled = false;
+        currentarriveDistance = arriveDistance;
     }
 
 
