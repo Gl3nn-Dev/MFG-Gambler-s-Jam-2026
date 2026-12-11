@@ -30,8 +30,8 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        highestText.text = Mathf.RoundToInt(highestWorldY * xCordToMeter).ToString() + "m";
         SetReach();
+        highestText.text = Mathf.RoundToInt(highestReach * xCordToMeter) + "m";
         highestBar.position = new Vector2(player.transform.position.x, highestWorldY);
     }
 
@@ -41,7 +41,7 @@ public class GameManager : MonoBehaviour
         if (y > highestWorldY) highestWorldY = y;
 
         highestReach = highestWorldY - startYCord;
-        UIManager.UImanager.SetHight((y - startYCord) * xCordToMeter);
+        UIManager.UImanager.SetHight(Mathf.Max(0, (y - startYCord) * xCordToMeter));
     }
 
 
