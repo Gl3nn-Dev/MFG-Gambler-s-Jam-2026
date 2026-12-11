@@ -25,7 +25,7 @@ public class FlySpawner : MonoBehaviour
 
     IEnumerator Fly(Vector2 pos, GameObject ob, Vector2 startpos)
     {
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(20f);
         ob.transform.position = pos;
         ob.SetActive(true);
         ob.GetComponent<FlyDeath>().startpos = startpos;
