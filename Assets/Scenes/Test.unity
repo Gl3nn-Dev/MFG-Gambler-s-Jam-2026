@@ -10310,26 +10310,6 @@ PrefabInstance:
       propertyPath: customMouse
       value: 
       objectReference: {fileID: 60413376}
-    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
-      propertyPath: lockOnScale
-      value: 0.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
-      propertyPath: maxlockOnDis
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
-      propertyPath: arriveDistance
-      value: 1.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
-      propertyPath: lockOnDistance
-      value: 2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5264756998060164687, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
-      propertyPath: arriveSpeedScale
-      value: 0.02
-      objectReference: {fileID: 0}
     - target: {fileID: 7759726856598690608, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
       propertyPath: m_LocalPosition.x
       value: 9.4
@@ -10378,10 +10358,6 @@ PrefabInstance:
       propertyPath: highestText
       value: 
       objectReference: {fileID: 1004657703}
-    - target: {fileID: 8501581635855580854, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
-      propertyPath: xCordToMeter
-      value: 3
-      objectReference: {fileID: 0}
     - target: {fileID: 8612284778822252773, guid: 5e647707fd538ad479ced19a0433a433, type: 3}
       propertyPath: m_Name
       value: Manager
