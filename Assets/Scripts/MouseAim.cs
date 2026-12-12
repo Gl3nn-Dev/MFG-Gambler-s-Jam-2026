@@ -44,8 +44,11 @@ public class MouseAim : MonoBehaviour
 
     public float pullGravity;
     public float normalGravity = 2.5f;
-
+    
     public float lockOnDistance = 0.75f;
+    public float currentLockOnDis;
+    public float lockOnScale = 0.1f;  // extra distance per unit of speed
+    public float maxlockOnDis = 3f;
 
     Coroutine tongueCo;
 
@@ -91,7 +94,7 @@ public class MouseAim : MonoBehaviour
 
         timer -= Time.deltaTime;
 
-        
+        currentLockOnDis = Mathf.Min(lockOnDistance + frog.gameObject.GetComponent<Rigidbody2D>().linearVelocity.magnitude * lockOnScale, maxlockOnDis);
         
         if(power == 11)
         {
@@ -110,7 +113,7 @@ public class MouseAim : MonoBehaviour
         float closestDistance = Mathf.Infinity;
 
         
-        Collider2D[] hit = Physics2D.OverlapCircleAll(aimPos, lockOnDistance, allLayers);
+        Collider2D[] hit = Physics2D.OverlapCircleAll(aimPos, currentLockOnDis, allLayers);
 
         for(int i = 0; i < hit.Length; i++)
         {
@@ -243,7 +246,7 @@ public class MouseAim : MonoBehaviour
         isShooting = false;
     }
 
-    void stopTongue()
+    public void stopTongue()
     {
         if(tongueCo != null) StopCoroutine(tongueCo);
         tongueCo = null;
@@ -254,6 +257,11 @@ public class MouseAim : MonoBehaviour
         glowSr.enabled = false;
         power = 0;
         timer = 0.1f;
+    }
+
+    void OnDrawGizmos()
+    {
+        if (aimGlow != null) Gizmos.DrawWireSphere(aimGlow.position, currentLockOnDis);
     }
 
 }

@@ -22,6 +22,7 @@ public class FlyDeath : MonoBehaviour
             copy.SetActive(false);
             FlySpawner.spawner.spawnFly(startpos, copy, startpos);
             Destroy(gameObject);
+            foodManager.food.addFood();
         }
     }
 

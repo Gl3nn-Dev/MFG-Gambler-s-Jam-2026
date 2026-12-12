@@ -144,7 +144,7 @@ public class FrogMovement : Movement
         if(Mathf.Abs(lastVel.x) > KOCheckX || Mathf.Abs(lastVel.y) > KOCheckY)
             {
                 Stun(KOTime);
-                MouseAim.aim.power = 0;
+                if(!MouseAim.aim.isPulling) MouseAim.aim.power = 0;
             }
     }
 }

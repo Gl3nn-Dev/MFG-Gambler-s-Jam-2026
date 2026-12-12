@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8501581635855580854}
   - component: {fileID: 3513078754649201532}
   - component: {fileID: 4801927834361217610}
+  - component: {fileID: 1529916741147651276}
   m_Layer: 0
   m_Name: Manager
   m_TagString: Untagged
@@ -115,3 +116,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6a31741783c9114cb21077bf61d8a5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlySpawner
+--- !u!114 &1529916741147651276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8612284778822252773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70a63e5e6080f3340a643bdfce7dc05d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
