@@ -65,5 +65,7 @@ public class Cutscene : MonoBehaviour
         cam.orthographicSize = 20;
         
         yield return StartCoroutine(CameraCutscene(new Vector3(13, 750, -15), 15f, 15f));
+
+        MenuManager.menuManager.Game();
     }
 }
