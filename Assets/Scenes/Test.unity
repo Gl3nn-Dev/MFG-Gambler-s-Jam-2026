@@ -651923,6 +651923,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8302679057567478899, guid: b40dcc242af19a943827c37f1181fb0f, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8927419535385881284, guid: b40dcc242af19a943827c37f1181fb0f, type: 3}
       propertyPath: orthographic size
       value: 15
