@@ -95,7 +95,7 @@ public class MouseAim : MonoBehaviour
         }
 
         glowSr.enabled = glowOnEnemy;
-
+        
         
 
         timer -= Time.deltaTime;

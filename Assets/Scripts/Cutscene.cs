@@ -66,6 +66,8 @@ public class Cutscene : MonoBehaviour
         
         yield return StartCoroutine(CameraCutscene(new Vector3(13, 750, -15), 15f, 15f));
 
+        yield return new WaitForSeconds(2);
+
         MenuManager.menuManager.Game();
     }
 }
