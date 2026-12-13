@@ -1617,6 +1617,14 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+      propertyPath: particle
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+      propertyPath: groundCheck
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 6280285388057779906, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -1641,7 +1649,8 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Untagged
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
     m_RemovedGameObjects:
     - {fileID: 3306387567400960090, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
     - {fileID: 8726947131495163952, guid: 4d65de2278bbf284695d496474619d2b, type: 3}

@@ -8902,7 +8902,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1104d27ec4e9c545896f9842cf069aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::balooon
-  timer: 20
+  timer: 20.5
 --- !u!4 &514186100 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7659128713051527740, guid: 89f6665784516ce4bb5950406ad08811, type: 3}
