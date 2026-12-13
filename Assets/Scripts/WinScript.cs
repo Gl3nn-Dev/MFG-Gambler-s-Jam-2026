@@ -39,6 +39,9 @@ public class WinScript : MonoBehaviour
 
         Time.timeScale = 0f;
         winScreen.SetActive(true);
+
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
     }
 
     void OnDrawGizmosSelected()

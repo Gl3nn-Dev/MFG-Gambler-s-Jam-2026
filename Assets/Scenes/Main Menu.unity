@@ -1545,6 +1545,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 253397493066903664, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 952260522701224846, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -1555,6 +1559,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3589610324643496729, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
       propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4736389796342159535, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5223299658466971775, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
@@ -1617,6 +1625,14 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+      propertyPath: particle
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+      propertyPath: groundCheck
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 6280285388057779906, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -1641,7 +1657,8 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Untagged
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
     m_RemovedGameObjects:
     - {fileID: 3306387567400960090, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
     - {fileID: 8726947131495163952, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
@@ -1765,7 +1782,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Space Frog
+  m_text: One Small Hop
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dc4058d542815a3428d3fff3e0e09224, type: 2}
   m_sharedMaterial: {fileID: -6335651915522773784, guid: dc4058d542815a3428d3fff3e0e09224, type: 2}
@@ -1831,7 +1848,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -40, y: 0, z: -40, w: 0}
+  m_margin: {x: -80, y: 0, z: -80, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -3039,7 +3056,7 @@ MonoBehaviour:
 
     Cooleco
 
-    Gl3nn_Dev'
+    Gl3nnDev'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dc4058d542815a3428d3fff3e0e09224, type: 2}
   m_sharedMaterial: {fileID: -6335651915522773784, guid: dc4058d542815a3428d3fff3e0e09224, type: 2}
