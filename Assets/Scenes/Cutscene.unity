@@ -17561,6 +17561,10 @@ PrefabInstance:
       propertyPath: particle
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 5350019227313846971, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6280285388057779906, guid: 4d65de2278bbf284695d496474619d2b, type: 3}
       propertyPath: m_Layer
       value: 0
