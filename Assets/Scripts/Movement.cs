@@ -13,6 +13,7 @@ public class Movement : MonoBehaviour
     public bool stunned;
     public bool isGrounded;
 
+    public AudioClip KoSound;
 
     [SerializeField] Transform groundCheck;
     [SerializeField] float groundRadius = 0.15f;
@@ -57,6 +58,7 @@ public class Movement : MonoBehaviour
         stunned = true;
         anim.enabled = true;
         if(anim != null) anim.Play("Knocked Out"); 
+        SoundFXManager.instance.PlaySoundClip(KoSound, transform, 1, 1, 1);
         yield return new WaitForSeconds(sec);
         if(anim != null) anim.Rebind();
         anim.enabled = false;
