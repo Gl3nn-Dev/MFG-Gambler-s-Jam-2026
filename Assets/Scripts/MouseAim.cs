@@ -25,6 +25,11 @@ public class MouseAim : MonoBehaviour
 
     GameObject hitObject;
 
+    public AudioSource Stretchsrc;
+    float lastTongueLen;
+    float smoothGrowth;
+    public AudioClip lickClip;
+
     public float pullForce = 40f;
     public float arriveDistance = 0.5f;
     public float arriveSpeedScale = 0.1f;  // extra distance per unit of speed
@@ -90,6 +95,7 @@ public class MouseAim : MonoBehaviour
         }
 
         glowSr.enabled = glowOnEnemy;
+
         
 
         timer -= Time.deltaTime;
@@ -138,7 +144,7 @@ public class MouseAim : MonoBehaviour
             if(power > 0)
             {
                 float slow = Mathf.Lerp(1f, 0.1f, Mathf.InverseLerp(7f, 11f, power));
-               power += Time.deltaTime * 10f / (0.3f + power/3) * slow; 
+                power += Time.deltaTime * 10f / (0.3f + power/3) * slow; 
             } 
             else power += Time.deltaTime * 7;
             if(power > 11) power = 11;
@@ -162,10 +168,12 @@ public class MouseAim : MonoBehaviour
         Transform targetTf = hadTarget ? hitObject.transform : null;
 
         isShooting = true;
+
         tongue.enabled = true;
         tongueTip.gameObject.GetComponent<SpriteRenderer>().enabled = true;
         glowSr.enabled = false;
 
+        lastTongueLen = 0f;
 
         // extend
         float t = 0;
@@ -184,11 +192,17 @@ public class MouseAim : MonoBehaviour
             yield return null;
         }
 
+    
+        SoundFXManager.instance.PlaySoundClip(lickClip, frog, 0.3f, 0.8f, 1.5f);
+
         if (hit)
         {
             isPulling = true;
             Rigidbody2D rb = frog.GetComponent<Rigidbody2D>();
             float countdown = 0f;
+
+            lastTongueLen = Vector2.Distance(frog.position, target);
+            smoothGrowth = 0f;
 
 
             while(countdown < maxPullTime)
@@ -210,10 +224,12 @@ public class MouseAim : MonoBehaviour
                 tongue.SetPosition(0, frogPosition);
                 tongue.SetPosition(1, target);
                 tongueTip.position = target;
+                UpdateStretchSound();
 
                 yield return new WaitForFixedUpdate();
             }
 
+            StopStretchSound();
             glowOnEnemy = false;
 
             // little boost when eaten fly
@@ -244,6 +260,7 @@ public class MouseAim : MonoBehaviour
         tongueTip.gameObject.GetComponent<SpriteRenderer>().enabled = false;
         tongue.enabled = false;
         isShooting = false;
+        StopStretchSound();
     }
 
     public void stopTongue()
@@ -257,11 +274,32 @@ public class MouseAim : MonoBehaviour
         glowSr.enabled = false;
         power = 0;
         timer = 0.1f;
+        StopStretchSound();
     }
 
     void OnDrawGizmos()
     {
         if (aimGlow != null) Gizmos.DrawWireSphere(aimGlow.position, currentLockOnDis);
+    }
+
+    void UpdateStretchSound()
+    {
+        float dt = Mathf.Max(Time.deltaTime, 0.0001f);
+        float len = Vector2.Distance(frog.position, tongueTip.position);
+        float growth = (len - lastTongueLen) / dt;
+        lastTongueLen = len;
+
+        smoothGrowth = Mathf.Lerp(smoothGrowth, growth, 0.1f); // smooths out the jitter
+
+        float speed01 = Mathf.InverseLerp(1f, 15f, smoothGrowth); // below 1 = silent, 15 = max
+
+        Stretchsrc.volume = Mathf.Lerp(Stretchsrc.volume, speed01, 0.2f);
+        Stretchsrc.pitch = Mathf.Lerp(Stretchsrc.pitch, Mathf.Lerp(1f, 1.6f, speed01), 0.1f);
+    }
+
+    void StopStretchSound()
+    {
+        Stretchsrc.volume = 0f;
     }
 
 }
