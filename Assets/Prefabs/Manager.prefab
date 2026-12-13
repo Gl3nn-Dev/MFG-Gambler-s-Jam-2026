@@ -190,6 +190,8 @@ MonoBehaviour:
     m_Bits: 4294967295
   power: 0
   tongueSpeed: 6
+  Stretchsrc: {fileID: 0}
+  lickClip: {fileID: 8300000, guid: 1c0b5b52a5383de42b1f6d11d73eb6ad, type: 3}
   pullForce: 200
   arriveDistance: 1.2
   arriveSpeedScale: 0.02
