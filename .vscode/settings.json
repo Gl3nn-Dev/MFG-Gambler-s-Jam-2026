@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "MFG-Gambler's-Jam-2026.slnx"
+    "dotnet.defaultSolution": "MFG-Gambler-s-Jam-2026.slnx"
 }
